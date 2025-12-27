@@ -30,12 +30,25 @@ export default function RegisterPage() {
       return
     }
 
-    if (fullName && email && password) {
-      setTimeout(() => {
-        router.push("/auth/verify-email")
-      }, 1000)
-    } else {
-      setError("Please fill in all fields")
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, username: fullName, password }),
+      })
+
+      if (!response.ok) {
+        const data = await response.json()
+        throw new Error(data.message || 'Registration failed')
+      }
+
+      const data = await response.json()
+      localStorage.setItem('accessToken', data.accessToken)
+      localStorage.setItem('refreshToken', data.refreshToken)
+      
+      router.push("/app")
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Registration failed')
       setIsLoading(false)
     }
   }

@@ -96,7 +96,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
         content: data.content,
       });
 
-      this.server.to(data.roomId).emit('message:receive', {
+      const messageData = {
         id: message.id,
         roomId: message.roomId,
         senderId: message.senderId,
@@ -106,11 +106,16 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
           id: user.id,
           username: user.username,
           email: user.email,
-          avatar: user.avatar,
         },
-      });
+      };
 
-      return { success: true, messageId: message.id };
+      // Emit to everyone in the room (including sender)
+      this.server.to(data.roomId).emit('message:receive', messageData);
+      
+      // Also emit directly to sender to ensure they get it
+      client.emit('message:receive', messageData);
+
+      return { success: true, message: messageData };
     } catch (error) {
       return { success: false, error: error.message };
     }

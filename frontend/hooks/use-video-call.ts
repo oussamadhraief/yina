@@ -1,8 +1,10 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { User } from '@/lib/api-client';
+import { NotificationManager } from '@/lib/notifications';
+import { toast } from '@/hooks/use-toast';
 
-const SOCKET_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const SOCKET_URL = process.env.NEXT_PUBLIC_API_URL || 'http://192.168.100.8:3001';
 
 interface CallState {
   isInCall: boolean;
@@ -56,6 +58,15 @@ export const useVideoCall = (roomId: string | null) => {
         callSessionId: data.callSessionId,
         caller: data.caller,
       }));
+      
+      // Show notifications for incoming call
+      const callerName = data.caller?.username || 'Someone';
+      NotificationManager.showCallNotification(callerName, 'video', data.callSessionId);
+      
+      toast({
+        title: 'Incoming video call',
+        description: `${callerName} is calling you`,
+      });
     });
 
     newSocket.on('call:answered', async () => {
@@ -137,6 +148,10 @@ export const useVideoCall = (roomId: string | null) => {
 
         localStreamRef.current = stream;
         setLocalStream(stream);
+
+        // Play outgoing call sound
+        const { AudioManager } = await import('@/lib/audio-manager');
+        AudioManager.playOutgoingCallRing();
 
         socket.emit('call:start', { roomId, calleeId }, (response: any) => {
           if (response.success) {

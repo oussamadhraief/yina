@@ -6,11 +6,11 @@ import { useRouter } from 'next/navigation';
 
 interface AuthContextType {
   user: User | null;
-  loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, username: string, password: string) => Promise<void>;
-  logout: () => void;
-  isAuthenticated: boolean;
+  logout: () => Promise<void>;
+  refreshUser: () => Promise<void>;
+  isLoading: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -27,9 +27,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         try {
           const response = await usersApi.getMe();
           setUser(response.data);
-        } catch (error) {
-          localStorage.removeItem('accessToken');
-          localStorage.removeItem('refreshToken');
+        } catch (error: any) {
+          // Only clear tokens on 401 (unauthorized), not on other errors
+          if (error.response?.status === 401) {
+            console.log('Token invalid, clearing auth');
+            localStorage.removeItem('accessToken');
+            localStorage.removeItem('refreshToken');
+          } else {
+            console.warn('Failed to fetch user profile:', error.message);
+          }
         }
       }
       setLoading(false);
@@ -58,22 +64,31 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     router.push('/app');
   };
 
-  const logout = () => {
+  const logout = async () => {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
     setUser(null);
     router.push('/auth/login');
   };
 
+  const refreshUser = async () => {
+    try {
+      const response = await usersApi.getMe();
+      setUser(response.data);
+    } catch (error) {
+      console.error('Failed to refresh user:', error);
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
         user,
-        loading,
         login,
         register,
         logout,
-        isAuthenticated: !!user,
+        refreshUser,
+        isLoading: loading,
       }}
     >
       {children}

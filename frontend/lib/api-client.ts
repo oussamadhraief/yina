@@ -1,6 +1,6 @@
 import axios, { AxiosError } from 'axios';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://192.168.100.8:3001';
 
 export const apiClient = axios.create({
   baseURL: API_URL,
@@ -92,7 +92,8 @@ export interface User {
   id: string;
   email: string;
   username: string;
-  avatar?: string;
+  statusMessage?: string;
+  avatarUrl?: string;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
@@ -137,6 +138,27 @@ export interface CallSession {
   callee?: User;
 }
 
+export interface FriendRequest {
+  id: string;
+  senderId: string;
+  receiverId: string;
+  sender: User;
+  receiver: User;
+  status: 'pending' | 'accepted' | 'rejected';
+  createdAt: string;
+}
+
+export interface UpdateProfileDto {
+  username?: string;
+  statusMessage?: string;
+  avatarUrl?: string;
+}
+
+export interface ChangePasswordDto {
+  currentPassword: string;
+  newPassword: string;
+}
+
 export const authApi = {
   register: (email: string, username: string, password: string) =>
     apiClient.post('/auth/register', { email, username, password }),
@@ -164,6 +186,21 @@ export const roomsApi = {
   getRooms: () => apiClient.get<Room[]>('/rooms'),
   
   getRoom: (roomId: string) => apiClient.get<Room>(`/rooms/${roomId}`),
+};
+
+export const friendsApi = {
+  getFriends: () => apiClient.get<User[]>('/friends'),
+  getPendingRequests: () => apiClient.get<FriendRequest[]>('/friends/requests/pending'),
+  getSentRequests: () => apiClient.get<FriendRequest[]>('/friends/requests/sent'),
+  sendRequest: (userId: string) => apiClient.post(`/friends/request/${userId}`),
+  acceptRequest: (requestId: string) => apiClient.post(`/friends/accept/${requestId}`),
+  rejectRequest: (requestId: string) => apiClient.post(`/friends/reject/${requestId}`),
+  removeFriend: (friendId: string) => apiClient.delete(`/friends/${friendId}`),
+};
+
+export const profileApi = {
+  updateProfile: (data: UpdateProfileDto) => apiClient.put('/users/profile', data),
+  changePassword: (data: ChangePasswordDto) => apiClient.post('/users/change-password', data),
 };
 
 export const callsApi = {

@@ -23,6 +23,12 @@ export class User {
   @Column()
   username: string;
 
+  @Column({ nullable: true, name: 'status_message' })
+  statusMessage: string;
+
+  @Column({ nullable: true, name: 'avatar_url' })
+  avatarUrl: string;
+
   @Column()
   @Exclude()
   password: string;

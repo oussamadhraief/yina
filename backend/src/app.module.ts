@@ -7,6 +7,7 @@ import { UsersModule } from './users/users.module';
 import { RoomsModule } from './rooms/rooms.module';
 import { ChatModule } from './chat/chat.module';
 import { CallsModule } from './calls/calls.module';
+import { FriendsModule } from './friends/friends.module';
 import { PresenceModule } from './presence/presence.module';
 
 @Module({
@@ -25,6 +26,7 @@ import { PresenceModule } from './presence/presence.module';
     RoomsModule,
     ChatModule,
     CallsModule,
+    FriendsModule,
     PresenceModule,
   ],
 })

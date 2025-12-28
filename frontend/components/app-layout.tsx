@@ -2,11 +2,14 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
+import { useRouter, usePathname } from "next/navigation"
 import { MessageCircle, Phone, Users, Settings, LogOut, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useAuth } from "@/lib/auth-context"
+import { friendsApi, roomsApi } from "@/lib/api-client"
 
 interface SidebarNavItem {
   icon: React.ReactNode
@@ -22,13 +25,42 @@ interface AppLayoutProps {
 
 export function AppLayout({ children, activeSection = "chat" }: AppLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [pendingRequestsCount, setPendingRequestsCount] = useState(0)
+  const [unreadChatsCount, setUnreadChatsCount] = useState(0)
+  const { user, logout } = useAuth()
+  const router = useRouter()
+  const pathname = usePathname()
+
+  useEffect(() => {
+    if (user) {
+      fetchCounts()
+      const interval = setInterval(fetchCounts, 30000)
+      return () => clearInterval(interval)
+    }
+  }, [user])
+
+  const fetchCounts = async () => {
+    try {
+      const [pendingRequests] = await Promise.all([
+        friendsApi.getPendingRequests().catch(() => ({ data: [] })),
+      ])
+      setPendingRequestsCount(pendingRequests.data.length)
+    } catch (error) {
+      console.error('Failed to fetch counts:', error)
+    }
+  }
+
+  const handleLogout = async () => {
+    await logout()
+    router.push('/auth/login')
+  }
 
   const navItems: SidebarNavItem[] = [
     {
       icon: <MessageCircle className="w-5 h-5" />,
       label: "Chats",
       href: "/app/chat",
-      badge: 3,
+      badge: unreadChatsCount > 0 ? unreadChatsCount : undefined,
     },
     {
       icon: <Phone className="w-5 h-5" />,
@@ -39,7 +71,7 @@ export function AppLayout({ children, activeSection = "chat" }: AppLayoutProps) 
       icon: <Users className="w-5 h-5" />,
       label: "Friends",
       href: "/app/friends",
-      badge: 2,
+      badge: pendingRequestsCount > 0 ? pendingRequestsCount : undefined,
     },
     {
       icon: <Settings className="w-5 h-5" />,
@@ -70,13 +102,13 @@ export function AppLayout({ children, activeSection = "chat" }: AppLayoutProps) 
           <div className="flex items-center gap-3">
             <div className="relative">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-primary-foreground font-semibold">
-                JD
+                {user?.username?.substring(0, 2).toUpperCase() || 'U'}
               </div>
               <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-accent border-2 border-background"></div>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-sm truncate">John Doe</p>
-              <p className="text-xs text-muted-foreground">Online</p>
+              <p className="font-semibold text-sm truncate">{user?.username || 'User'}</p>
+              <p className="text-xs text-muted-foreground">{user?.statusMessage || 'Online'}</p>
             </div>
           </div>
         </div>
@@ -90,7 +122,7 @@ export function AppLayout({ children, activeSection = "chat" }: AppLayoutProps) 
               onClick={() => setSidebarOpen(false)}
               className={cn(
                 "flex items-center gap-3 px-4 py-3 rounded-lg transition-colors relative",
-                activeSection === item.label.toLowerCase()
+                pathname?.startsWith(item.href)
                   ? "bg-primary/10 text-primary"
                   : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
               )}
@@ -108,7 +140,11 @@ export function AppLayout({ children, activeSection = "chat" }: AppLayoutProps) 
 
         {/* Logout */}
         <div className="p-4 border-t border-border">
-          <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
+          <Button 
+            variant="outline" 
+            className="w-full justify-start gap-2 bg-transparent"
+            onClick={handleLogout}
+          >
             <LogOut className="w-4 h-4" />
             Sign Out
           </Button>

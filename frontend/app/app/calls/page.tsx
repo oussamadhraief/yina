@@ -1,60 +1,69 @@
 "use client"
 
-import { useState } from "react"
-import { PhoneOff, Phone, MessageCircle, MoreVertical, Clock, CheckCircle, XCircle } from "lucide-react"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { PhoneOff, Phone, MessageCircle, MoreVertical, Clock, CheckCircle, XCircle, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-
-interface CallHistory {
-  id: string
-  name: string
-  avatar: string
-  type: "incoming" | "outgoing" | "missed"
-  duration?: string
-  timestamp: string
-}
+import { callsApi, CallSession } from "@/lib/api-client"
+import { useAuth } from "@/lib/auth-context"
+import { format, formatDistanceToNow } from "date-fns"
 
 export default function CallsPage() {
+  const router = useRouter()
+  const { user } = useAuth()
+  const [callHistory, setCallHistory] = useState<CallSession[]>([])
+  const [loading, setLoading] = useState(true)
   const [incomingCall, setIncomingCall] = useState<{
     id: string
     name: string
     avatar: string
   } | null>(null)
 
-  const callHistory: CallHistory[] = [
-    {
-      id: "1",
-      name: "Sarah Chen",
-      avatar: "SC",
-      type: "incoming",
-      duration: "12 min 34 sec",
-      timestamp: "Today at 2:30 PM",
-    },
-    {
-      id: "2",
-      name: "Alex Johnson",
-      avatar: "AJ",
-      type: "outgoing",
-      duration: "5 min 12 sec",
-      timestamp: "Today at 1:15 PM",
-    },
-    {
-      id: "3",
-      name: "Emily Davis",
-      avatar: "ED",
-      type: "missed",
-      timestamp: "Today at 11:45 AM",
-    },
-    {
-      id: "4",
-      name: "Michael Brown",
-      avatar: "MB",
-      type: "incoming",
-      duration: "45 min 20 sec",
-      timestamp: "Yesterday at 3:00 PM",
-    },
-  ]
+  useEffect(() => {
+    if (!user) {
+      router.push('/auth/login')
+      return
+    }
+    fetchCallHistory()
+  }, [user, router])
+
+  const fetchCallHistory = async () => {
+    try {
+      const response = await callsApi.getCallHistory(50)
+      setCallHistory(response.data)
+    } catch (error) {
+      console.error('Failed to fetch call history:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const formatDuration = (seconds?: number) => {
+    if (!seconds) return 'N/A'
+    const minutes = Math.floor(seconds / 60)
+    const secs = seconds % 60
+    return `${minutes} min ${secs} sec`
+  }
+
+  const getCallType = (call: CallSession): 'incoming' | 'outgoing' | 'missed' => {
+    if (call.status === 'missed') return 'missed'
+    if (call.status === 'rejected') return 'missed'
+    return call.callerId === user?.id ? 'outgoing' : 'incoming'
+  }
+
+  const getOtherUser = (call: CallSession) => {
+    return call.callerId === user?.id ? call.callee : call.caller
+  }
+
+  if (loading) {
+    return (
+      <div className="flex-1 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+      </div>
+    )
+  }
 
   const handleIncomingCall = () => {
     setIncomingCall({
@@ -99,10 +108,6 @@ export default function CallsPage() {
       {/* Header */}
       <div className="h-16 border-b border-border px-6 py-4 flex items-center justify-between bg-card/50">
         <h1 className="text-xl font-bold">Calls</h1>
-        <Button onClick={handleIncomingCall}>
-          <Phone className="w-4 h-4 mr-2" />
-          Simulate Call
-        </Button>
       </div>
 
       {/* Content */}
@@ -121,30 +126,33 @@ export default function CallsPage() {
           <TabsContent value="all" className="px-6 py-4">
             <ScrollArea className="h-full">
               <div className="space-y-2 pr-4">
-                {callHistory.map((call) => (
+                {callHistory.map((call) => {
+                  const otherUser = getOtherUser(call)
+                  const type = getCallType(call)
+                  return (
                   <div
                     key={call.id}
                     className="p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors flex items-center gap-3 group"
                   >
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-xs font-semibold">
-                      {call.avatar}
+                      {otherUser?.username?.substring(0, 2).toUpperCase() || 'U'}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <p className="font-semibold text-sm">{call.name}</p>
-                        {call.type === "incoming" && <CheckCircle className="w-4 h-4 text-accent" />}
-                        {call.type === "outgoing" && <Phone className="w-4 h-4 text-accent rotate-180" />}
-                        {call.type === "missed" && <XCircle className="w-4 h-4 text-destructive" />}
+                        <p className="font-semibold text-sm">{otherUser?.username || 'Unknown'}</p>
+                        {type === "incoming" && <CheckCircle className="w-4 h-4 text-accent" />}
+                        {type === "outgoing" && <Phone className="w-4 h-4 text-accent rotate-180" />}
+                        {type === "missed" && <XCircle className="w-4 h-4 text-destructive" />}
                       </div>
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">
                         {call.duration && (
                           <>
                             <Clock className="w-3 h-3" />
-                            <span>{call.duration}</span>
+                            <span>{formatDuration(call.duration)}</span>
                             <span>•</span>
                           </>
                         )}
-                        <span>{call.timestamp}</span>
+                        <span>{formatDistanceToNow(new Date(call.createdAt), { addSuffix: true })}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -159,7 +167,8 @@ export default function CallsPage() {
                       </Button>
                     </div>
                   </div>
-                ))}
+                  )
+                })}
               </div>
             </ScrollArea>
           </TabsContent>
@@ -169,24 +178,27 @@ export default function CallsPage() {
             <ScrollArea className="h-full">
               <div className="space-y-2 pr-4">
                 {callHistory
-                  .filter((c) => c.type === "missed")
-                  .map((call) => (
+                  .filter((c) => getCallType(c) === "missed")
+                  .map((call) => {
+                    const otherUser = getOtherUser(call)
+                    return (
                     <div
                       key={call.id}
                       className="p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors flex items-center gap-3"
                     >
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-destructive/50 to-destructive/30 flex items-center justify-center text-white text-xs font-semibold">
-                        {call.avatar}
+                        {otherUser?.username?.substring(0, 2).toUpperCase() || 'U'}
                       </div>
                       <div className="flex-1">
-                        <p className="font-semibold text-sm">{call.name}</p>
-                        <p className="text-xs text-destructive">Missed call - {call.timestamp}</p>
+                        <p className="font-semibold text-sm">{otherUser?.username || 'Unknown'}</p>
+                        <p className="text-xs text-destructive">Missed call - {formatDistanceToNow(new Date(call.createdAt), { addSuffix: true })}</p>
                       </div>
                       <Button variant="ghost" size="icon" className="h-8 w-8">
                         <Phone className="w-4 h-4" />
                       </Button>
                     </div>
-                  ))}
+                    )
+                  })}
               </div>
             </ScrollArea>
           </TabsContent>
@@ -195,25 +207,28 @@ export default function CallsPage() {
           <TabsContent value="recent" className="px-6 py-4">
             <ScrollArea className="h-full">
               <div className="space-y-2 pr-4">
-                {callHistory.slice(0, 3).map((call) => (
+                {callHistory.slice(0, 10).map((call) => {
+                  const otherUser = getOtherUser(call)
+                  return (
                   <div
                     key={call.id}
                     className="p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors flex items-center gap-3"
                   >
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-xs font-semibold">
-                      {call.avatar}
+                      {otherUser?.username?.substring(0, 2).toUpperCase() || 'U'}
                     </div>
                     <div className="flex-1">
-                      <p className="font-semibold text-sm">{call.name}</p>
+                      <p className="font-semibold text-sm">{otherUser?.username || 'Unknown'}</p>
                       <p className="text-xs text-muted-foreground">
-                        {call.duration} • {call.timestamp}
+                        {call.duration ? formatDuration(call.duration) : 'N/A'} • {formatDistanceToNow(new Date(call.createdAt), { addSuffix: true })}
                       </p>
                     </div>
                     <Button variant="ghost" size="icon" className="h-8 w-8">
                       <Phone className="w-4 h-4" />
                     </Button>
                   </div>
-                ))}
+                  )
+                })}
               </div>
             </ScrollArea>
           </TabsContent>

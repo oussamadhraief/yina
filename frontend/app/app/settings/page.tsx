@@ -1,16 +1,80 @@
 "use client"
 
-import { useState } from "react"
-import { User, Lock, Bell, Trash2 } from "lucide-react"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { User, Lock, Bell, Trash2, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { useToast } from "@/hooks/use-toast"
+import { profileApi } from "@/lib/api-client"
+import { useAuth } from "@/lib/auth-context"
 
 export default function SettingsPage() {
-  const [displayName, setDisplayName] = useState("John Doe")
-  const [email, setEmail] = useState("john@example.com")
-  const [statusMessage, setStatusMessage] = useState("Available")
+  const router = useRouter()
+  const { user, refreshUser } = useAuth()
+  const [displayName, setDisplayName] = useState("")
+  const [email, setEmail] = useState("")
+  const [statusMessage, setStatusMessage] = useState("")
+  const [currentPassword, setCurrentPassword] = useState("")
+  const [newPassword, setNewPassword] = useState("")
+  const [confirmPassword, setConfirmPassword] = useState("")
+  const [savingProfile, setSavingProfile] = useState(false)
+  const [changingPassword, setChangingPassword] = useState(false)
+
+  useEffect(() => {
+    if (!user) {
+      router.push('/auth/login')
+      return
+    }
+    setDisplayName(user.username)
+    setEmail(user.email)
+    setStatusMessage(user.statusMessage || '')
+  }, [user, router])
+
+  const handleSaveProfile = async () => {
+    setSavingProfile(true)
+    try {
+      await profileApi.updateProfile({
+        username: displayName,
+        statusMessage,
+      })
+      await refreshUser()
+      alert('Profile updated successfully!')
+    } catch (error: any) {
+      alert(error.response?.data?.message || 'Failed to update profile')
+    } finally {
+      setSavingProfile(false)
+    }
+  }
+
+  const handleChangePassword = async () => {
+    if (newPassword !== confirmPassword) {
+      alert('New passwords do not match')
+      return
+    }
+    if (newPassword.length < 6) {
+      alert('Password must be at least 6 characters')
+      return
+    }
+
+    setChangingPassword(true)
+    try {
+      await profileApi.changePassword({
+        currentPassword,
+        newPassword,
+      })
+      setCurrentPassword('')
+      setNewPassword('')
+      setConfirmPassword('')
+      alert('Password changed successfully!')
+    } catch (error: any) {
+      alert(error.response?.data?.message || 'Failed to change password')
+    } finally {
+      setChangingPassword(false)
+    }
+  }
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
@@ -65,7 +129,11 @@ export default function SettingsPage() {
               {/* Name */}
               <div className="space-y-2">
                 <Label htmlFor="displayName">Display Name</Label>
-                <Input id="displayName" value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
+                <Input 
+                  id="displayName" 
+                  value={displayName} 
+                  onChange={(e) => setDisplayName(e.target.value)} 
+                />
               </div>
 
               {/* Status */}
@@ -76,6 +144,7 @@ export default function SettingsPage() {
                   value={statusMessage}
                   onChange={(e) => setStatusMessage(e.target.value)}
                   placeholder="What's on your mind?"
+                  maxLength={200}
                 />
               </div>
 
@@ -86,7 +155,10 @@ export default function SettingsPage() {
                 <p className="text-xs text-muted-foreground">Email cannot be changed</p>
               </div>
 
-              <Button>Save Changes</Button>
+              <Button onClick={handleSaveProfile} disabled={savingProfile}>
+                {savingProfile && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                Save Changes
+              </Button>
             </div>
           </TabsContent>
 

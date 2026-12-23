@@ -61,9 +61,8 @@ export default function PrivacyPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-bold mb-4">4. Security</h2>
             <p className="text-muted-foreground leading-relaxed">
-              We implement appropriate technical and organizational measures to maintain the security of your personal
-              data, including end-to-end encryption for all communications. However, no method of transmission over the
-              Internet is entirely secure.
+              This development project uses account authentication. End-to-end encryption for all communications has not
+              been verified. No method of transmission over the Internet is entirely secure.
             </p>
           </section>
 

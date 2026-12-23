@@ -73,9 +73,9 @@ export function VideoCall({ remoteName, remoteAvatar, callDuration = "0:00" }: V
         </Button>
 
         <Button
-          variant={isScreenSharing ? "accent" : "secondary"}
+          variant="secondary"
+          className={`rounded-full w-14 h-14 ${isScreenSharing ? "bg-accent text-accent-foreground hover:bg-accent/90" : ""}`}
           size="lg"
-          className="rounded-full w-14 h-14"
           onClick={() => setIsScreenSharing(!isScreenSharing)}
         >
           <Share2 className="w-5 h-5" />

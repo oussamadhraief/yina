@@ -98,17 +98,17 @@ export default function LoginPage() {
           <div className="w-full border-t border-border"></div>
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="px-2 bg-background text-muted-foreground">Or continue with</span>
+          <span className="px-2 bg-background text-muted-foreground">Social sign-in not configured</span>
         </div>
       </div>
 
       {/* OAuth buttons */}
       <div className="grid grid-cols-2 gap-3">
-        <Button variant="outline" type="button">
+        <Button variant="outline" type="button" disabled>
           <Google className="w-4 h-4 mr-2" />
           Google
         </Button>
-        <Button variant="outline" type="button">
+        <Button variant="outline" type="button" disabled>
           <Github className="w-4 h-4 mr-2" />
           GitHub
         </Button>

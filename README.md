@@ -19,3 +19,9 @@ The frontend communicates with the backend through REST APIs and WebSocket event
 
 ## Getting started
 See the [frontend documentation](./frontend/README.md) and [backend documentation](./backend/README.md) for installation, configuration, API endpoints and development commands.
+
+Use [frontend/.env.example](./frontend/.env.example) as a template for `frontend/.env.local` and [backend/.env.example](./backend/.env.example) for local backend configuration. Point the frontend at your own backend API. Never commit private credentials.
+
+## Verification
+
+Install dependencies from each application's committed lockfile. Run `pnpm exec tsc --noEmit` in each application to check TypeScript. The backend check passes; the frontend currently has outstanding type errors. Full messaging and call integration tests require a configured local backend, PostgreSQL and Redis.

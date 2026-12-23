@@ -78,6 +78,7 @@ export default function ChatRoomPage() {
           roomId={room.id}
           calleeId={otherParticipant.userId}
           calleeName={otherParticipant.user.username}
+          otherUser={otherParticipant.user}
         />
       )}
     </>

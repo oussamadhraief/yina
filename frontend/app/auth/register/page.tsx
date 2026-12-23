@@ -57,7 +57,7 @@ export default function RegisterPage() {
     <div className="space-y-6 animate-fade-in-up">
       <div className="text-center">
         <h1 className="text-2xl font-bold mb-2">Create your account</h1>
-        <p className="text-muted-foreground">Join millions connecting with clarity</p>
+        <p className="text-muted-foreground">Create an account to explore messaging and calls.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -127,17 +127,17 @@ export default function RegisterPage() {
           <div className="w-full border-t border-border"></div>
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="px-2 bg-background text-muted-foreground">Or continue with</span>
+          <span className="px-2 bg-background text-muted-foreground">Social sign-in not configured</span>
         </div>
       </div>
 
       {/* OAuth buttons */}
       <div className="grid grid-cols-2 gap-3">
-        <Button variant="outline" type="button">
+        <Button variant="outline" type="button" disabled>
           <Google className="w-4 h-4 mr-2" />
           Google
         </Button>
-        <Button variant="outline" type="button">
+        <Button variant="outline" type="button" disabled>
           <Github className="w-4 h-4 mr-2" />
           GitHub
         </Button>

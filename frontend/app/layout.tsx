@@ -1,20 +1,18 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { GeistSans } from "geist/font/sans"
+import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { Providers } from "@/components/providers"
 import { Toaster } from "@/components/ui/toaster"
 
-const geist = Geist({ subsets: ["latin"] })
-const geistMono = Geist_Mono({ subsets: ["latin"] })
-
 export const metadata: Metadata = {
   title: "SyncCall - Modern Video Chat & Messaging",
   description:
-    "Experience seamless video calls, instant messaging, and crystal-clear communication. HD video, secure chats, and presence indicators.",
+    "A full-stack communication app with messaging, one-to-one WebRTC video calls, contacts, and online presence.",
   generator: "v0.app",
-  keywords: "video chat, messaging, communication, video calls, screen share",
+  keywords: "video chat, messaging, communication, video calls, WebRTC",
   icons: {
     icon: [
       {
@@ -51,9 +49,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head />
-      <body className={`${geist.className} ${geistMono.className} antialiased`}>
+      <body className={`${GeistSans.className} antialiased`}>
         <Providers>
           {children}
           <Toaster />

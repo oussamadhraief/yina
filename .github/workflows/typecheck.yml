@@ -23,3 +23,8 @@ jobs:
       - run: npm install -g pnpm@11.25.0
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm exec tsc --noEmit
+      - name: Run backend unit tests
+        if: matrix.app == 'backend'
+        run: pnpm exec jest --runInBand --ci
+      - name: Verify production build
+        run: pnpm run build

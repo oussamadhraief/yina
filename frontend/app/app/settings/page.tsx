@@ -13,7 +13,7 @@ import { useAuth } from "@/lib/auth-context"
 
 export default function SettingsPage() {
   const router = useRouter()
-  const { user, refreshUser } = useAuth()
+  const { user, refreshUser, isLoading: authLoading } = useAuth()
   const [displayName, setDisplayName] = useState("")
   const [email, setEmail] = useState("")
   const [statusMessage, setStatusMessage] = useState("")
@@ -24,6 +24,7 @@ export default function SettingsPage() {
   const [changingPassword, setChangingPassword] = useState(false)
 
   useEffect(() => {
+    if (authLoading) return
     if (!user) {
       router.push('/auth/login')
       return
@@ -31,7 +32,7 @@ export default function SettingsPage() {
     setDisplayName(user.username)
     setEmail(user.email)
     setStatusMessage(user.statusMessage || '')
-  }, [user, router])
+  }, [authLoading, user, router])
 
   const handleSaveProfile = async () => {
     setSavingProfile(true)
@@ -74,6 +75,14 @@ export default function SettingsPage() {
     } finally {
       setChangingPassword(false)
     }
+  }
+
+  if (authLoading || !user) {
+    return (
+      <div className="flex-1 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+      </div>
+    )
   }
 
   return (

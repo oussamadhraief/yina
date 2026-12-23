@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Github, Twitter, Linkedin } from "lucide-react"
+import { Github, Linkedin } from "lucide-react"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -17,7 +17,7 @@ export function Footer() {
               <span>SyncCall</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              The modern way to connect and communicate with crystal clarity
+              Messaging, contacts, and one-to-one video calls in a web application.
             </p>
           </div>
 
@@ -31,13 +31,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:text-foreground transition-colors">
-                  Pricing
+                <Link href="#industry" className="hover:text-foreground transition-colors">
+                  Use Cases
                 </Link>
               </li>
               <li>
-                <Link href="/security" className="hover:text-foreground transition-colors">
-                  Security
+                <Link href="#architecture" className="hover:text-foreground transition-colors">
+                  Architecture
                 </Link>
               </li>
             </ul>
@@ -45,21 +45,21 @@ export function Footer() {
 
           {/* Company */}
           <div>
-            <h3 className="font-semibold mb-4">Company</h3>
+            <h3 className="font-semibold mb-4">Project</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <Link href="/about" className="hover:text-foreground transition-colors">
-                  About
+                <Link href="https://github.com/oussamadhraief/yina" className="hover:text-foreground transition-colors">
+                  Source code
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-foreground transition-colors">
-                  Blog
+                <Link href="https://github.com/oussamadhraief/yina/issues" className="hover:text-foreground transition-colors">
+                  Issues
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-foreground transition-colors">
-                  Contact
+                <Link href="https://www.oussama-dhraief.com" className="hover:text-foreground transition-colors">
+                  Portfolio
                 </Link>
               </li>
             </ul>
@@ -80,8 +80,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/legal/cookies" className="hover:text-foreground transition-colors">
-                  Cookies
+                <Link href="/auth/register" className="hover:text-foreground transition-colors">
+                  Register
                 </Link>
               </li>
             </ul>
@@ -92,13 +92,10 @@ export function Footer() {
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">© {currentYear} SyncCall. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <Link href="https://twitter.com" className="text-muted-foreground hover:text-foreground transition-colors">
-              <Twitter className="w-4 h-4" />
-            </Link>
-            <Link href="https://github.com" className="text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="https://github.com/oussamadhraief/yina" className="text-muted-foreground hover:text-foreground transition-colors">
               <Github className="w-4 h-4" />
             </Link>
-            <Link href="https://linkedin.com" className="text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="https://www.linkedin.com/in/oussama-dhraief" className="text-muted-foreground hover:text-foreground transition-colors">
               <Linkedin className="w-4 h-4" />
             </Link>
           </div>

@@ -22,14 +22,14 @@ export function Navbar() {
             <Link href="#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Features
             </Link>
-            <Link href="#pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Pricing
+            <Link href="#industry" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Use Cases
             </Link>
             <Link
-              href="/legal/privacy"
+              href="#architecture"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              Docs
+              Architecture
             </Link>
           </div>
 

@@ -12,7 +12,7 @@ import { useAuth } from "@/lib/auth-context"
 
 export default function FriendsPage() {
   const router = useRouter()
-  const { user } = useAuth()
+  const { user, isLoading: authLoading } = useAuth()
   const [searchTerm, setSearchTerm] = useState("")
   const [friends, setFriends] = useState<User[]>([])
   const [pendingRequests, setPendingRequests] = useState<FriendRequest[]>([])
@@ -23,12 +23,13 @@ export default function FriendsPage() {
   const [searching, setSearching] = useState(false)
 
   useEffect(() => {
+    if (authLoading) return
     if (!user) {
       router.push('/auth/login')
       return
     }
     fetchData()
-  }, [user, router])
+  }, [authLoading, user, router])
 
   const fetchData = async () => {
     try {

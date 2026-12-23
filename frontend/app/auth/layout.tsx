@@ -27,22 +27,22 @@ export default function AuthLayout({
           </div>
           <h2 className="text-3xl font-bold mb-4">SyncCall</h2>
           <p className="text-lg text-muted-foreground max-w-sm">
-            Connect with crystal clarity. Secure messaging, HD video calls, and real-time presence.
+            Messaging, one-to-one video calls, contacts, and real-time presence.
           </p>
 
           {/* Feature highlights */}
           <div className="mt-12 space-y-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-3">
               <div className="w-2 h-2 rounded-full bg-primary/60"></div>
-              <span>End-to-end encrypted</span>
+              <span>Account authentication</span>
             </div>
             <div className="flex items-center gap-3">
               <div className="w-2 h-2 rounded-full bg-accent/60"></div>
-              <span>Ultra low latency</span>
+              <span>WebSocket messaging</span>
             </div>
             <div className="flex items-center gap-3">
               <div className="w-2 h-2 rounded-full bg-primary/60"></div>
-              <span>Millions of users</span>
+              <span>WebRTC video calls</span>
             </div>
           </div>
         </div>

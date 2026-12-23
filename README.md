@@ -24,4 +24,4 @@ Use [frontend/.env.example](./frontend/.env.example) as a template for `frontend
 
 ## Verification
 
-Install dependencies from each application's committed lockfile. Run `pnpm exec tsc --noEmit` in each application to check TypeScript. The backend check passes; the frontend currently has outstanding type errors. Full messaging and call integration tests require a configured local backend, PostgreSQL and Redis.
+Install dependencies from each application's committed lockfile. Run `pnpm exec tsc --noEmit` in each application to check TypeScript. Both the frontend and backend pass the TypeScript check. GitHub Actions runs both checks on pushes and pull requests. Full messaging and call integration tests require a configured local backend, PostgreSQL and Redis.

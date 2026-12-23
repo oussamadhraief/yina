@@ -12,7 +12,7 @@ import { format, formatDistanceToNow } from "date-fns"
 
 export default function CallsPage() {
   const router = useRouter()
-  const { user } = useAuth()
+  const { user, isLoading: authLoading } = useAuth()
   const [callHistory, setCallHistory] = useState<CallSession[]>([])
   const [loading, setLoading] = useState(true)
   const [incomingCall, setIncomingCall] = useState<{
@@ -22,12 +22,13 @@ export default function CallsPage() {
   } | null>(null)
 
   useEffect(() => {
+    if (authLoading) return
     if (!user) {
       router.push('/auth/login')
       return
     }
     fetchCallHistory()
-  }, [user, router])
+  }, [authLoading, user, router])
 
   const fetchCallHistory = async () => {
     try {

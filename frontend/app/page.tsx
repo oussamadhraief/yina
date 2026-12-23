@@ -10,7 +10,7 @@ import { Footer } from "@/components/footer"
 export default function LandingPage() {
   const [scrollY, setScrollY] = useState(0)
   const [isVisible, setIsVisible] = useState<Record<string, boolean>>({})
-  const observerRefs = useRef<Record<string, HTMLDivElement | null>>({})
+  const observerRefs = useRef<Record<string, HTMLElement | null>>({})
 
   useEffect(() => {
     const handleScroll = () => {

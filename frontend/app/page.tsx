@@ -82,8 +82,8 @@ export default function LandingPage() {
               </h1>
 
               <p className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-lg text-balance leading-relaxed">
-                Experience seamless video calls, instant messaging, and real-time presence. HD quality, encrypted
-                end-to-end, and built for teams that matter.
+                A communication app with real-time messaging, one-to-one video calls, contact management,
+                and online presence.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -107,12 +107,12 @@ export default function LandingPage() {
                 </Link>
               </div>
 
-              {/* Trust indicators */}
+              {/* Feature highlights */}
               <div className="space-y-3">
                 {[
-                  { icon: Shield, text: "End-to-end encrypted" },
-                  { icon: Zap, text: "Ultra low latency" },
-                  { icon: CheckCircle, text: "99.9% uptime SLA" },
+                  { icon: Shield, text: "Account authentication" },
+                  { icon: Zap, text: "WebSocket messaging" },
+                  { icon: CheckCircle, text: "WebRTC video calls" },
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
                     <item.icon className="w-4 h-4 text-primary" />
@@ -134,10 +134,10 @@ export default function LandingPage() {
               <div className="bg-card/80 backdrop-blur-xl border border-primary/20 rounded-3xl p-8 shadow-2xl">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="text-sm font-medium text-muted-foreground">Active Call</div>
+                    <div className="text-sm font-medium text-muted-foreground">Call interface preview</div>
                     <div className="flex gap-2 items-center">
                       <div className="w-2 h-2 rounded-full bg-primary animate-glow-pulse"></div>
-                      <span className="text-xs font-medium text-primary">Live</span>
+                      <span className="text-xs font-medium text-primary">Demo</span>
                     </div>
                   </div>
 
@@ -192,9 +192,9 @@ export default function LandingPage() {
               <Sparkles className="w-4 h-4 text-primary" />
               <span className="text-sm font-medium text-primary">Features</span>
             </div>
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-balance">Powerful Features for Modern Teams</h2>
+            <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-balance">Messaging and Calling Features</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
-              Everything you need for seamless communication and collaboration
+              Explore the app’s communication and account management features.
             </p>
           </div>
 
@@ -202,13 +202,13 @@ export default function LandingPage() {
             {[
               {
                 icon: PhoneCall,
-                title: "HD Video Calls",
-                description: "Crystal clear video with adaptive quality and automatic optimization for all connections",
+                title: "Video Calls",
+                description: "One-to-one audio and video calls using WebRTC",
               },
               {
                 icon: MessageCircle,
                 title: "Instant Messaging",
-                description: "Real-time chat with typing indicators, read receipts, and file sharing",
+                description: "Real-time chat with typing indicators and stored message history",
               },
               {
                 icon: Users,
@@ -217,18 +217,18 @@ export default function LandingPage() {
               },
               {
                 icon: Globe,
-                title: "Screen Sharing",
-                description: "Share your screen for presentations, collaboration, and remote support",
+                title: "Call Controls",
+                description: "Control your microphone and camera during a call",
               },
               {
                 icon: Shield,
-                title: "Secure Encrypted",
-                description: "Military-grade encryption for all communications ensuring your privacy",
+                title: "Account Management",
+                description: "Register, sign in, and manage profile details and passwords",
               },
               {
                 icon: Zap,
-                title: "Ultra Low Latency",
-                description: "Optimized for real-time interaction with minimal delay across the globe",
+                title: "Call History",
+                description: "Review past call sessions and missed calls",
               },
             ].map((feature, i) => (
               <div
@@ -274,30 +274,30 @@ export default function LandingPage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-balance">Built for Every Industry</h2>
+            <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-balance">Ways to Use the App</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Trusted by teams across different sectors to power their communication
+              Example scenarios for exploring the communication interface.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { title: "Startups", desc: "Scale your team communication with affordable, powerful tools", icon: "🚀" },
+              { title: "Startups", desc: "Discuss ideas and coordinate work with teammates.", icon: "🚀" },
               {
-                title: "Enterprise",
-                desc: "Enterprise-grade security and compliance for large organizations",
+                title: "Project Teams",
+                desc: "Exchange messages and hold one-to-one video calls.",
                 icon: "🏢",
               },
-              { title: "Remote Teams", desc: "Keep distributed teams connected across timezones", icon: "🌍" },
+              { title: "Remote Teams", desc: "Keep conversations organized in one interface.", icon: "🌍" },
               {
                 title: "Education",
-                desc: "Interactive learning and collaboration for students and educators",
+                desc: "Discuss study materials with classmates.",
                 icon: "📚",
               },
-              { title: "Healthcare", desc: "HIPAA-compliant communication for medical professionals", icon: "⚕️" },
+              { title: "Personal Contacts", desc: "Stay in touch through messaging and calls.", icon: "👥" },
               {
                 title: "Creative Agencies",
-                desc: "Real-time collaboration for designers and creative professionals",
+                desc: "Share ideas and discuss creative work in conversations.",
                 icon: "🎨",
               },
             ].map((item, i) => (
@@ -332,14 +332,14 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
             <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-balance">Get Started in 3 Steps</h2>
-            <p className="text-xl text-muted-foreground">Join thousands of users communicating better</p>
+            <p className="text-xl text-muted-foreground">Create an account, find contacts, and start a conversation.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {[
-              { step: "1", title: "Create Account", desc: "Sign up in seconds with email or social login" },
-              { step: "2", title: "Add Friends", desc: "Find and connect with your contacts instantly" },
-              { step: "3", title: "Start Connecting", desc: "Chat, call, or share screens in real-time" },
+              { step: "1", title: "Create Account", desc: "Register with your email, username, and password" },
+              { step: "2", title: "Add Friends", desc: "Find contacts and send friend requests" },
+              { step: "3", title: "Start Connecting", desc: "Send messages or start video calls" },
             ].map((item, i) => (
               <div
                 key={i}
@@ -372,67 +372,61 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-32 relative overflow-hidden">
+      {/* Architecture Section */}
+      <section id="architecture" className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-0 left-1/3 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-balance">Loved by Teams Worldwide</h2>
-            <p className="text-xl text-muted-foreground">See what users say about SyncCall</p>
+            <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-balance">Built Across the Stack</h2>
+            <p className="text-xl text-muted-foreground">A full-stack implementation using modern web technologies.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                quote: "SyncCall transformed how our remote team collaborates. Crystal clear calls every time.",
-                author: "Sarah Chen",
-                role: "CEO at TechStart",
-                avatar: "SC",
+                description: "A responsive interface for messaging, calls, account settings, and contact management.",
+                name: "Next.js & React",
+                layer: "Frontend",
+                avatar: "FE",
               },
               {
-                quote: "The screen sharing feature is incredible. Made presentations so much better.",
-                author: "Mike Johnson",
-                role: "Design Lead at Creative Co",
-                avatar: "MJ",
+                description: "REST services for accounts, contacts, messages, and call sessions with persistent data.",
+                name: "NestJS & PostgreSQL",
+                layer: "Backend",
+                avatar: "BE",
               },
               {
-                quote: "Switched from competitors. The reliability and features are unmatched.",
-                author: "Emily Rodriguez",
-                role: "Operations Manager",
-                avatar: "ER",
+                description: "WebSocket events for messages and presence, plus signaling for peer-to-peer calls.",
+                name: "Socket.IO & WebRTC",
+                layer: "Real-time communication",
+                avatar: "RT",
               },
-            ].map((testimonial, i) => (
+            ].map((item, i) => (
               <div
                 key={i}
                 ref={(el) => {
-                  if (el) observerRefs.current[`testimonial-${i}`] = el
+                  if (el) observerRefs.current[`architecture-${i}`] = el
                 }}
-                id={`testimonial-${i}`}
+                id={`architecture-${i}`}
                 className={`p-8 rounded-2xl border bg-card/50 backdrop-blur-sm hover:bg-card/80 transition-all duration-300 ${
-                  isVisible[`testimonial-${i}`] ? "animate-fade-in-up opacity-100" : "opacity-0"
+                  isVisible[`architecture-${i}`] ? "animate-fade-in-up opacity-100" : "opacity-0"
                 }`}
                 style={{
                   animationDelay: `${i * 100}ms`,
                 }}
               >
-                <div className="mb-4 flex gap-1">
-                  {[...Array(5)].map((_, j) => (
-                    <span key={j} className="text-primary">
-                      ★
-                    </span>
-                  ))}
-                </div>
-                <p className="text-lg mb-6 leading-relaxed text-foreground">"{testimonial.quote}"</p>
+                <div className="mb-4 text-sm font-medium text-primary">{item.layer}</div>
+                <p className="text-lg mb-6 leading-relaxed text-foreground">{item.description}</p>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-xs font-semibold text-primary-foreground">
-                    {testimonial.avatar}
+                    {item.avatar}
                   </div>
                   <div>
-                    <p className="font-semibold text-sm">{testimonial.author}</p>
-                    <p className="text-xs text-muted-foreground">{testimonial.role}</p>
+                    <p className="font-semibold text-sm">{item.name}</p>
+                    <p className="text-xs text-muted-foreground">{item.layer}</p>
                   </div>
                 </div>
               </div>
@@ -441,7 +435,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA Section - Premium */}
+      {/* CTA Section */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-accent/10"></div>
@@ -452,11 +446,11 @@ export default function LandingPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
             <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-primary">Limited Time Offer</span>
+            <span className="text-sm font-medium text-primary">Explore the App</span>
           </div>
           <h2 className="text-5xl sm:text-6xl font-bold mb-6 text-balance">Ready to Connect?</h2>
           <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto text-balance leading-relaxed">
-            Join thousands of teams using SyncCall for seamless communication. Start free, upgrade when you need.
+            Register an account to explore messaging, contacts, and the video calling interface.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/auth/register">
@@ -464,7 +458,7 @@ export default function LandingPage() {
                 size="lg"
                 className="gap-2 bg-gradient-to-r from-primary to-accent hover:shadow-lg hover:shadow-primary/40 text-base"
               >
-                Start Free Trial
+                Create Account
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
@@ -474,11 +468,11 @@ export default function LandingPage() {
                 variant="outline"
                 className="bg-background/80 backdrop-blur-sm border-primary/20 text-base"
               >
-                View Pricing
+                Explore Features
               </Button>
             </Link>
           </div>
-          <p className="text-sm text-muted-foreground mt-6">No credit card required • 14-day free trial</p>
+          <p className="text-sm text-muted-foreground mt-6">Web application prototype</p>
         </div>
       </section>
 
